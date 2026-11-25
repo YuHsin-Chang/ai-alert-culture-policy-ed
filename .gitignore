@@ -1,0 +1,19 @@
+# Patient-level data and analysis outputs must never be committed.
+data/
+output/
+*.parquet
+*.csv
+*.dta
+*.sav
+*.xls
+*.xlsx
+!source_data/Source_Data.xlsx
+!sample_data/analysis_table.parquet
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db

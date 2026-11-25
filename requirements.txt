@@ -1,0 +1,7 @@
+joblib==1.5.3
+numpy==1.26.4
+pandas==2.3.3
+patsy==1.0.2
+pyarrow==23.0.1
+scipy==1.15.2
+statsmodels==0.14.6
