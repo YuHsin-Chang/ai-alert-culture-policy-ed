@@ -15,7 +15,7 @@ null.
 | `patient_id` | int | Patient number, assigned in order of first appearance in the file. Used only to cluster repeat visits by the same patient. The row order of the file is part of the data: the cluster bootstrap draws patients by this number. |
 | `period` | category | Study period: `P1` (1 September to 31 October 2022), `P2` (same months of 2023, alert in use), `P3` (same months of 2024, alert in use and two-set blood culture policy in force). |
 | `study_cohort` | bool | Visit belongs to the ED cohort analysed in the article. |
-| `trauma_comparator` | bool | Visit belongs to the trauma-registration comparator (Supplementary Tables S9 and S10): excluded from the study cohort by the trauma criterion but meeting the other criteria, except the requirement for a complete blood count. |
+| `trauma_comparator` | bool | Visit belongs to the trauma-registration comparator (eTables 9 and 10): excluded from the study cohort by the trauma criterion but meeting the other criteria, except the requirement for a complete blood count. |
 | `inpatient_cohort` | bool | Admitted from the ED, excluding patients who left against medical advice, absconded or were transferred to another hospital during the hospitalisation. |
 
 ## Covariates and subgroups
@@ -63,7 +63,7 @@ null.
 
 | Column | Type | Definition |
 |---|---|---|
-| `deployed_result` | bool | The deployed system returned a classification for the visit's complete blood count (Periods 2 and 3; false in Period 1). Supplementary Table S4. |
+| `deployed_result` | bool | The deployed system returned a classification for the visit's complete blood count (Periods 2 and 3; false in Period 1). eTable 4. |
 | `deployed_high_risk` | bool | High-risk classification returned by the deployed system; empty if `deployed_result` is false. |
-| `model_result` | bool | A classification is available for the visit: in Period 1 from applying the deployed model and threshold retrospectively to the stored analyser output, in Periods 2 and 3 as returned by the deployed system. Supplementary Tables S15 to S17. |
+| `model_result` | bool | A classification is available for the visit: in Period 1 from applying the deployed model and threshold retrospectively to the stored analyser output, in Periods 2 and 3 as returned by the deployed system. eTables 15 to 17. |
 | `model_high_risk` | bool | High-risk classification; empty if `model_result` is false. |

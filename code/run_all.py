@@ -1,4 +1,4 @@
-"""Computes the numbers in Tables 2 and 3, Fig. 3 and Supplementary Tables S4-S17.
+"""Computes the numbers in Tables 2 and 3, Figure 3 and eTables 4-17.
 
 Usage: python code/run_all.py [path/to/analysis_table.parquet] [output folder]
 Each table is written as a CSV file; see README.md for the files and their columns.
@@ -140,7 +140,7 @@ POSTHOC_OUTCOMES = ["Blood culture obtained", "True bacteremia per cultured pati
 
 
 def posthoc(d, study):
-    """Patients with leukocytosis, by model classification (S15-S17)."""
+    """Patients with leukocytosis, by model classification (eTables 15-17)."""
     outcomes = [o for o in a.OUTCOMES if o[1] in POSTHOC_OUTCOMES]
     base = study & d["model_result"] & d["leukocytosis"]
     groups = {"low risk": base & ~d["model_high_risk"].fillna(True).astype(bool),

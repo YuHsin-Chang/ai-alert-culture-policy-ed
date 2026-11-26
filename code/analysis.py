@@ -210,7 +210,7 @@ def add_q(main, subgroup):
             fam[fam["analysis"].eq("subgroup")].drop(columns="analysis").reset_index(drop=True))
 
 
-# ------------------------------------------------- repeat visits (S13, S14)
+# ------------------------------------------------- repeat visits (eTables 13, 14)
 
 BOOTSTRAP_RESAMPLES = 1000
 BOOTSTRAP_SEED = 20260925
@@ -274,7 +274,7 @@ def repeat_visits(d, cohort):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------- change between two groups (S8, S9)
+# ---------------------------------------------- change between two groups (eTables 8, 9)
 
 def change_p3_vs_p2(d, group_a, group_b, covariates=()):
     """Median regression of ED LOS on period x group, Period 2 as reference.
@@ -297,7 +297,7 @@ def change_p3_vs_p2(d, group_a, group_b, covariates=()):
     return out
 
 
-# ------------------------------------------------- difference-in-differences (S10)
+# ------------------------------------------------- difference-in-differences (eTable 10)
 
 def did(d, study, comparator, column, kind):
     """Period-by-cohort interaction; odds ratio (binary) or difference in medians."""

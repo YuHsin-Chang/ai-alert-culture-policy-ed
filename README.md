@@ -2,9 +2,8 @@
 
 Statistical analysis code and aggregate source data for the article:
 
-> Disentangling the effects of a machine-learning bacteremia alert and a mandatory two-set
-> blood-culture policy on emergency and downstream hospital outcomes: a three-period natural
-> experiment.
+> Machine learning bacteremia alert and mandatory two-set blood culture policy in the emergency
+> department: a three-period cohort study.
 
 ## Contents
 
@@ -18,7 +17,7 @@ docs/
 sample_data/
     analysis_table.parquet         Synthetic sample data (not study data; see below)
 source_data/
-    Source_Data.xlsx               Aggregate values behind Fig. 3 and Tables 2 and 3
+    Source_Data.xlsx               Aggregate values behind Figure 3 and Tables 2 and 3
 ```
 
 ## Sample data
@@ -61,7 +60,7 @@ python code/run_all.py path/to/analysis_table.parquet path/to/output
 A full run takes about 10 minutes, most of it the cluster bootstrap. Median regression uses the
 statsmodels default iteration limit, which some bootstrap resamples reach; warnings are not
 displayed. Raising the limit leaves every reported estimate unchanged and changes some bootstrap P
-and q values in Supplementary Tables S13 and S14 only in the third significant digit.
+and q values in eTables 13 and 14 only in the third significant digit.
 
 ## Output
 
@@ -71,21 +70,21 @@ conditional medians for continuous outcomes; proportions are in percent.
 | File | Article |
 |---|---|
 | `table2.csv` | Table 2 |
-| `table3.csv` | Table 3, Fig. 3 (binary outcomes other than death in the ED), Supplementary Table S5 (main analysis) |
-| `s4_model_performance.csv` | Supplementary Table S4 |
-| `s6_sofa2_outcomes.csv` | Supplementary Table S6 |
-| `s7_sofa2_adjusted.csv` | Supplementary Table S7, Supplementary Table S5 (subgroup) |
-| `s8_complaint_groups.csv` | Supplementary Table S8 |
-| `s9_admitting_ward.csv` | Supplementary Table S9 |
-| `s10_difference_in_differences.csv` | Supplementary Table S10 |
-| `s11_leukocytosis_adjusted.csv` | Supplementary Tables S11 and S12 |
-| `s13_repeat_visits.csv` | Supplementary Tables S13 and S14 |
-| `s15_posthoc_outcomes.csv` | Supplementary Table S15 |
-| `s16_posthoc_adjusted.csv` | Supplementary Tables S16 and S17 |
+| `table3.csv` | Table 3, Figure 3 (binary outcomes other than death in the ED), eTable 5 (main analysis) |
+| `s4_model_performance.csv` | eTable 4 |
+| `s6_sofa2_outcomes.csv` | eTable 6 |
+| `s7_sofa2_adjusted.csv` | eTable 7, eTable 5 (subgroup) |
+| `s8_complaint_groups.csv` | eTable 8 |
+| `s9_admitting_ward.csv` | eTable 9 |
+| `s10_difference_in_differences.csv` | eTable 10 |
+| `s11_leukocytosis_adjusted.csv` | eTables 11 and 12 |
+| `s13_repeat_visits.csv` | eTables 13 and 14 |
+| `s15_posthoc_outcomes.csv` | eTable 15 |
+| `s16_posthoc_adjusted.csv` | eTables 16 and 17 |
 
-The `q` column holds Benjamini-Hochberg q values. For Tables 3 and S7 they are computed over the
+The `q` column holds Benjamini-Hochberg q values. For Table 3 and eTable 7 they are computed over the
 main analysis and the SOFA subgroup together, excluding the two primary comparisons (`primary`);
-Supplementary Tables S11 and S13 repeat this within their own models, and the post hoc analysis
+eTables 11 and 13 repeat this within their own models, and the post hoc analysis
 forms a separate family.
 
 ## Not included
@@ -102,11 +101,12 @@ forms a separate family.
 
 If you use this code, please cite the article and the repository:
 
-- [Author list]. Disentangling the effects of a machine-learning bacteremia alert and a mandatory
-  two-set blood-culture policy on emergency and downstream hospital outcomes: a three-period
-  natural experiment. Manuscript under review.
+- Shih H-M, Chang Y-H, Lin H-H, Hsiao C-T, Chang C-L, Chen W-K, Wang W-C, Chang S-S, Hsueh P-R.
+  Machine learning bacteremia alert and mandatory two-set blood culture policy in the emergency
+  department: a three-period cohort study. Manuscript under review.
 - Chang Y-H. ai-alert-culture-policy-ed. GitHub, 2026.
-  https://github.com/YuHsin-Chang/ai-alert-culture-policy-ed. Zenodo, [DOI].
+  https://github.com/YuHsin-Chang/ai-alert-culture-policy-ed. Zenodo,
+  https://doi.org/10.5281/zenodo.24566694.
 
 ## License
 
